@@ -334,7 +334,7 @@ def read_sheets(filename, sheets, xml_schema=None, mode='local', xsd_source='pro
     if xml_schema is None:
         xml_schema = get_XML_schema(xsd_source)
 
-    validator = Validator(json_dict, xml_schema, validation=validation)
+    validator = Validator(json_dict, xml_schema, validation=validation, xsd_source=xsd_source)
     validator.validate()
 
     if validation == 'lax':
